@@ -27,4 +27,4 @@
 
 - [nggtrace - 基于 QBDI 的调用流 trace 工具 (暂不提供源码)](tools/nggtrace%20-%20基於QBDI的調用流trace工具/readme_cn.md)
 - [内核模块 - 隐藏 (s)maps 中的特征 (提供源码)](tools/內核模塊%20-%20隱藏(s)maps中的特徵/readme_cn.md)
-- [魔改 Frida - 集成 wxshadow 无痕 Hook (提供源码)](tools/魔改Frida%20-%20集成wxshadow無痕Hook/readme_cn.md)
+- [ng1okfrida - 無痕Frida (提供源码)](tools/ng1okfrida%20-%20無痕Frida/readme_cn.md)
