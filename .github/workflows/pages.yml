@@ -48,6 +48,6 @@ jobs:
     steps:
       - uses: actions/configure-pages@v6
         with:
-          enablement: true
+          enablement: false
       - id: deployment
         uses: actions/deploy-pages@v5

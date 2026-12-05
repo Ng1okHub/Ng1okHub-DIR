@@ -17,3 +17,5 @@ Ng1okHub 是我的個人付費知識平台，主要分享 Android 逆向分析�
 - 本機預覽：執行 `npm ci`、`python -m venv .venv`，啟用虛擬環境並執行 `pip install -r requirements-docs.txt`，再執行 `npm run docs:dev`。
 
 網站使用 VitePress 建置，GitHub Actions 會檢查 Pull Request，並在 `main` 更新後部署至 GitHub Pages。
+
+首次部署前，請到倉庫的 **Settings → Pages → Build and deployment**，將 **Source** 設為 **GitHub Actions**。GitHub Actions 的 `GITHUB_TOKEN` 無法替倉庫首次啟用 Pages。
