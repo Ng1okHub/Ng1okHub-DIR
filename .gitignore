@@ -1,1 +1,17 @@
 .codex
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Generated VitePress pages and build output. Keep only the site configuration.
+/site/*
+!/site/.vitepress/
+/site/.vitepress/*
+!/site/.vitepress/config.mjs
+/site/.vitepress/cache/
+/site/.vitepress/dist/
+
+# Generated category indexes.
+/content/zh-mo/articles/index.md
+/content/zh-mo/tools/index.md
