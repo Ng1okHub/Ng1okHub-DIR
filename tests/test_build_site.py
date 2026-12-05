@@ -28,7 +28,7 @@ class MarkdownTranslationTests(unittest.TestCase):
             ):
                 counts = build_site.copy_site_content()
 
-            generated_source = site_root / "articles" / "example" / "index.md"
+            generated_source = site_root / "zh-mo" / "articles" / "example" / "index.md"
             self.assertEqual(generated_source.read_text(encoding="utf-8"), original)
             simplified = build_site.translate_markdown(generated_source.read_text(encoding="utf-8"))
             self.assertIn("title: 繁体标题", simplified)

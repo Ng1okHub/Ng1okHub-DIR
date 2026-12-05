@@ -7,9 +7,7 @@
 <p align="center"><strong>👇 建議先進入 GitHub Pages 網站閱讀</strong></p>
 
 <p align="center">
-  <a href="https://ng1okhub.github.io/Ng1okHub-DIR/">📖 繁體中文網站</a>
-  ｜
-  <a href="https://ng1okhub.github.io/Ng1okHub-DIR/zh-cn/">📖 简体中文网站</a>
+  <a href="https://ng1okhub.github.io/Ng1okHub-DIR/">📖 访问网站</a>
 </p>
 
 Ng1okHub-DIR 是 **Ng1okHub 個人付費知識平台的公開目錄**，整理平台上的文章介紹與研究工具資訊，主題以 Android 逆向分析為主，偏向遊戲安全研究。這裡提供內容概覽與閱讀入口；完整付費文章請以 Ng1okHub 平台提供的內容為準。

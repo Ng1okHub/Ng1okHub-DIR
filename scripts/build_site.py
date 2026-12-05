@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT_ROOT = ROOT / "content"
 SOURCE_ROOT = CONTENT_ROOT / "zh-mo"
 SITE_ROOT = ROOT / "site"
-GENERATED_LOCALE = SITE_ROOT / "zh-cn"
 OPENCC = OpenCC("t2s")
 
 FENCE_START = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -203,16 +202,16 @@ def clean_generated_site() -> None:
 def copy_site_content() -> tuple[int, int]:
     markdown_count = 0
     asset_count = 0
+    traditional_locale = SITE_ROOT / "zh-mo"
     for source in SOURCE_ROOT.rglob("*"):
         if not source.is_file() or ".vitepress" in source.relative_to(SOURCE_ROOT).parts:
             continue
         relative = source.relative_to(SOURCE_ROOT)
-        if relative.parts and relative.parts[0] == "zh-cn":
-            continue
-        destination = SITE_ROOT / relative
+        destination_root = SITE_ROOT if relative.parts and relative.parts[0] == "public" else traditional_locale
+        destination = destination_root / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix.lower() == ".md":
-            # This is the source locale. OpenCC is applied only when generating zh-CN below.
+            # This is the Traditional Chinese locale. OpenCC creates the Simplified default locale.
             shutil.copy2(source, destination)
             markdown_count += 1
         else:
@@ -260,16 +259,15 @@ def copy_manual_locales() -> tuple[int, int]:
 def generate_simplified_locale() -> tuple[int, int]:
     markdown_count = 0
     asset_count = 0
-    for source in sorted(SITE_ROOT.rglob("*")):
-        if not source.is_file() or ".vitepress" in source.relative_to(SITE_ROOT).parts:
+    traditional_locale = SITE_ROOT / "zh-mo"
+    for source in sorted(traditional_locale.rglob("*")):
+        if not source.is_file() or ".vitepress" in source.relative_to(traditional_locale).parts:
             continue
-        relative = source.relative_to(SITE_ROOT)
-        if relative.parts and relative.parts[0] == "zh-cn":
-            continue
+        relative = source.relative_to(traditional_locale)
         if relative.parts and relative.parts[0] == "public":
             # VitePress publishes root-level public assets for every locale.
             continue
-        destination = GENERATED_LOCALE / relative
+        destination = SITE_ROOT / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix.lower() == ".md":
             destination.write_text(translate_markdown(source.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
@@ -286,16 +284,17 @@ def main() -> None:
 
     clean_generated_site()
     source_markdown, source_assets = copy_site_content()
+    traditional_locale = SITE_ROOT / "zh-mo"
     for category, title in (("articles", "文章"), ("tools", "工具")):
-        index_path = SITE_ROOT / category / "index.md"
+        index_path = traditional_locale / category / "index.md"
         index_path.parent.mkdir(parents=True, exist_ok=True)
         index_path.write_text(make_category_index(SOURCE_ROOT, category, title), encoding="utf-8", newline="\n")
     translated_markdown, translated_assets = generate_simplified_locale()
     manual_markdown, manual_assets = copy_manual_locales()
 
     print(
-        f"Built Traditional Chinese source ({source_markdown} Markdown files, {source_assets} assets) "
-        f"and OpenCC Simplified Chinese ({translated_markdown} Markdown files, {translated_assets} assets); "
+        f"Built Traditional Chinese locale ({source_markdown} Markdown files, {source_assets} assets) "
+        f"and OpenCC Simplified Chinese default locale ({translated_markdown} Markdown files, {translated_assets} assets); "
         f"copied additional locales ({manual_markdown} Markdown files, {manual_assets} assets)."
     )
 
