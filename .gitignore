@@ -9,6 +9,8 @@ __pycache__/
 !/site/.vitepress/
 /site/.vitepress/*
 !/site/.vitepress/config.mjs
+!/site/.vitepress/theme/
+!/site/.vitepress/theme/*
 /site/.vitepress/cache/
 /site/.vitepress/dist/
 

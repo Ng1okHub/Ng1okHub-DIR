@@ -212,7 +212,8 @@ def copy_site_content() -> tuple[int, int]:
         destination = SITE_ROOT / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix.lower() == ".md":
-            destination.write_text(translate_markdown(source.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+            # This is the source locale. OpenCC is applied only when generating zh-CN below.
+            shutil.copy2(source, destination)
             markdown_count += 1
         else:
             shutil.copy2(source, destination)
