@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1010" viewBox="0 0 1440 1010" role="img" aria-labelledby="title description">
+  <title id="title">ng1ok-rev 技能架構</title>
+  <desc id="description">ng1ok-rev 依使用者目標，按需選擇探索、靜態、動態與協議分析，整合證據並修正理解。共用規範與資源支援整體分析，歸檔讓工作可以續接。相關 skills 用於解說分享、回顧改善與開發中的跨專案經驗。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", sans-serif; fill: #20334c; }
+      .title { font-size: 42px; font-weight: 700; }
+      .heading { font-size: 27px; font-weight: 700; }
+      .body { font-size: 23px; }
+      .small { font-size: 20px; fill: #566b81; }
+      .id { font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 21px; font-weight: 600; }
+      .compact { font-size: 19px; }
+      .white { fill: #fff; }
+      .soft-white { fill: #d5e3f3; }
+      .line { fill: none; stroke: #8092a8; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      a { text-decoration: none; }
+      a:hover text { text-decoration: underline; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#8092a8" stroke-width="2"/>
+    </marker>
+    <marker id="feedback-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#168678" stroke-width="2"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="1010" fill="#f8fafc"/>
+  <rect x="70" y="46" width="5" height="72" rx="2" fill="#168678"/>
+  <text x="94" y="80" class="title">ng1ok-rev 技能架構</text>
+  <text x="94" y="117" class="body" fill="#566b81">讓 AI 自主選擇方法，以證據累積可續接、可修正的理解。</text>
+
+  <g id="goal">
+    <rect x="70" y="176" width="270" height="86" rx="16" fill="#fff3df" stroke="#e8c98e"/>
+    <text x="205" y="213" text-anchor="middle" class="heading">使用者目標</text>
+    <text x="205" y="244" text-anchor="middle" class="small">要理解什麼、有哪些限制</text>
+  </g>
+  <path d="M340 219 H420" class="line" marker-end="url(#arrow)"/>
+
+  <g id="orchestrator">
+    <rect x="420" y="166" width="600" height="106" rx="18" fill="#19324f"/>
+    <a href="../../skills/stable/ng1ok-rev/SKILL.md"><text x="720" y="211" text-anchor="middle" class="id white" style="font-size:32px">ng1ok-rev</text></a>
+    <text x="720" y="248" text-anchor="middle" class="body soft-white">理解目標 · 選擇方法 · 整合結論</text>
+  </g>
+  <path d="M720 272 V315 M225 340 V315 H1215 V340 M555 315 V340 M885 315 V340" class="line"/>
+  <text x="746" y="307" class="small">按需選用，可相互配合</text>
+
+  <g id="explore">
+    <rect x="70" y="340" width="310" height="140" rx="16" fill="#f1ecff" stroke="#c9b9ee"/>
+    <text x="94" y="380" class="heading">探索方向</text>
+    <a href="../../skills/stable/ng1ok-rev-explore/SKILL.md"><text x="94" y="417" class="id">ng1ok-rev-explore</text></a>
+    <text x="94" y="455" class="small">找線索、比較方向、形成問題</text>
+  </g>
+  <g id="static">
+    <rect x="400" y="340" width="310" height="140" rx="16" fill="#edf4ff" stroke="#afc8ee"/>
+    <text x="424" y="380" class="heading">靜態分析</text>
+    <a href="../../skills/stable/ng1ok-rev-static/SKILL.md"><text x="424" y="417" class="id">ng1ok-rev-static</text></a>
+    <text x="424" y="455" class="small">理解程式語義與資料流</text>
+  </g>
+  <g id="dynamic">
+    <rect x="730" y="340" width="310" height="140" rx="16" fill="#eaf8f3" stroke="#a4d6c8"/>
+    <text x="754" y="380" class="heading">動態觀測</text>
+    <a href="../../skills/stable/ng1ok-rev-dynamic/SKILL.md"><text x="754" y="417" class="id">ng1ok-rev-dynamic</text></a>
+    <text x="754" y="455" class="small">觀測實際執行與輸入輸出</text>
+  </g>
+  <g id="protocol">
+    <rect x="1060" y="340" width="310" height="140" rx="16" fill="#fff5e7" stroke="#e7cc9e"/>
+    <text x="1084" y="380" class="heading">協議分析</text>
+    <a href="../../skills/stable/ng1ok-protocol-analysis/SKILL.md"><text x="1084" y="417" class="id compact">ng1ok-protocol-analysis</text></a>
+    <text x="1084" y="455" class="small">還原協議，驗證獨立請求</text>
+  </g>
+
+  <path d="M225 480 V518 H1215 V480 M555 480 V518 M885 480 V518 M720 518 V558" class="line" marker-end="url(#arrow)"/>
+  <g id="durable-understanding">
+    <rect x="400" y="558" width="640" height="102" rx="18" fill="#fff" stroke="#aebfd1"/>
+    <text x="720" y="598" text-anchor="middle" class="heading">證據與分析成果</text>
+    <text x="720" y="636" text-anchor="middle" class="body">支持答案 · 保留理解 · 讓下次分析接得上</text>
+  </g>
+  <path d="M1040 609 H1405 V219 H1020" fill="none" stroke="#168678" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#feedback-arrow)"/>
+  <text x="1220" y="584" text-anchor="middle" class="small" style="fill:#116f63">補足缺口、修正理解</text>
+
+  <g id="shared-foundation">
+    <rect x="70" y="700" width="1300" height="98" rx="16" fill="#eaf0f6"/>
+    <path d="M720 719 V779" stroke="#cbd7e3" stroke-width="1.5"/>
+    <text x="94" y="738" class="body" font-weight="700">共用規範</text>
+    <a href="../../skills/stable/ng1ok-rev-conventions/SKILL.md"><text x="94" y="775" class="id compact">ng1ok-rev-conventions</text></a>
+    <text x="392" y="775" class="small">證據、歸檔與更正</text>
+    <text x="748" y="738" class="body" font-weight="700">共用資源</text>
+    <a href="../../skills/stable/ng1ok-shared/README.md"><text x="748" y="775" class="id compact">ng1ok-shared</text></a>
+    <text x="938" y="775" class="small">設定與工具指引（資源包）</text>
+  </g>
+
+  <text x="70" y="849" class="body" font-weight="700">成果的延伸用途</text>
+  <g id="export">
+    <rect x="70" y="870" width="400" height="106" rx="16" fill="#fff" stroke="#c2d0df"/>
+    <text x="94" y="906" class="body" font-weight="700">解說與分享</text>
+    <a href="../../skills/stable/ng1ok-rev-export/SKILL.md"><text x="94" y="939" class="id compact">ng1ok-rev-export</text></a>
+    <a href="../../skills/stable/human-readable-docs/SKILL.md"><text x="94" y="963" class="small" style="font-size:17px">human-readable-docs 支援易讀寫作</text></a>
+  </g>
+  <g id="retro">
+    <rect x="490" y="870" width="400" height="106" rx="16" fill="#fff" stroke="#c2d0df"/>
+    <text x="514" y="906" class="body" font-weight="700">回顧與改善</text>
+    <a href="../../skills/stable/ng1ok-rev-retro/SKILL.md"><text x="514" y="944" class="id compact">ng1ok-rev-retro</text></a>
+  </g>
+  <g id="experience">
+    <rect x="910" y="870" width="460" height="106" rx="16" fill="#f4f0fc" stroke="#bca9dc" stroke-dasharray="7 5"/>
+    <text x="934" y="906" class="body" font-weight="700">跨專案經驗</text>
+    <text x="1346" y="906" text-anchor="end" class="small">開發中</text>
+    <text x="934" y="944" class="body">提煉 → 經驗庫 → 查用</text>
+  </g>
+</svg>
