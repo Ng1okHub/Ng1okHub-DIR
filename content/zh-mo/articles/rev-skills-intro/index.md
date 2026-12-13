@@ -1,6 +1,9 @@
-# rev-skills介紹
-[📖 繁中](readme.md)　|　[📖 简中](readme_cn.md)
+---
+title: "rev-skills介紹"
+order: 9
+---
 
+# rev-skills介紹
 > rev-skills倉庫：https://github.com/ngiokweng/rev-skills
 >
 
